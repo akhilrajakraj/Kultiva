@@ -1,0 +1,10 @@
+Django>=5.1,<5.3
+Pillow
+qrcode
+reportlab
+requests
+num2words
+numpy
+pandas
+scikit-learn
+joblib
