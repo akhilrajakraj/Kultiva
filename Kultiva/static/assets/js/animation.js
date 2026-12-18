@@ -193,6 +193,7 @@ wow = new WOW(
 wow.init();
 
 $(document).ready(function() {
+    if (!$.fn.owlCarousel) { return; }
     $("#main-banner-carousel").owlCarousel({
       items: 1,
       loop: true,
@@ -210,6 +211,7 @@ $(document).ready(function() {
   });
 
    $(document).ready(function() {
+    if (!$.fn.owlCarousel) { return; }
     $("#portfolio-carousel").owlCarousel({
       loop: true,
       margin: 15, // Space between images
