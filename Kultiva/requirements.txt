@@ -6,5 +6,7 @@ requests
 num2words
 numpy
 pandas
-scikit-learn
+# The bundled model (Kultiva/ml_models/kultiva_agri_brain.joblib) was saved with
+# scikit-learn 1.6.1; newer versions fail to unpickle it ("No module named '_loss'").
+scikit-learn==1.6.1
 joblib

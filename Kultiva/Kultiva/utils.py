@@ -33,7 +33,7 @@ def get_weather(latitude, longitude, location_name):
     # ---------------------------------------------------------
     # CONFIGURATION
     # ---------------------------------------------------------
-    api_key = getattr(settings, 'OPENWEATHER_API_KEY', "a359af5dce0022e40d855d9c7c41f51a")
+    api_key = getattr(settings, 'OPENWEATHER_API_KEY', "")
     
     # Ensure latitude/longitude are floats
     try:

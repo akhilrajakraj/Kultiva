@@ -16,7 +16,7 @@
   });
 
 
-	$('.owl-our-team').owlCarousel({
+	if ($.fn.owlCarousel) $('.owl-our-team').owlCarousel({
 		items:3,
 		loop:true,
 		dots: true,
@@ -97,7 +97,12 @@
       var scrollPos = $(document).scrollTop();
       $('.nav a').each(function () {
           var currLink = $(this);
-          var refElement = $(currLink.attr("href"));
+          var href = currLink.attr("href") || "";
+          var hashIdx = href.indexOf("#");
+          var hash = hashIdx >= 0 ? href.slice(hashIdx) : "";
+          if (hash.length < 2) { return; }
+          var refElement = $(document.getElementById(hash.slice(1)));
+          if (!refElement.length) { return; }
           if (refElement.position().top <= scrollPos && refElement.position().top + refElement.height() > scrollPos) {
               $('.nav ul li a').removeClass("active");
               currLink.addClass("active");

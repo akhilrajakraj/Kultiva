@@ -21,12 +21,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-&))pao53g6dn%l7a&4jj@vf1c9sgg+=%!$8)fpk_n_o%iag0x='
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-dev-only-change-me')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []# Allow all hosts during development. Change this in production!
+# Comma-separated list via DJANGO_ALLOWED_HOSTS; defaults to allow-all for local development.
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '*').split(',') if h.strip()]
 
 
 # Application definition
@@ -129,17 +130,23 @@ MEDIA_ROOT=os.path.join(BASE_DIR,'media')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'Kultiva.User'
+LOGIN_URL = '/login'
 
 # --- EMAIL CONFIGURATION (Gmail SMTP) ---
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# Credentials come from environment variables (see .env.example).
+# Without EMAIL_HOST_PASSWORD, emails are printed to the console instead of sent.
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_BACKEND = (
+    'django.core.mail.backends.smtp.EmailBackend' if EMAIL_HOST_PASSWORD
+    else 'django.core.mail.backends.console.EmailBackend'
+)
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
 # Your real Gmail address
-EMAIL_HOST_USER = '***************' 
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 
-# The 16-character App Password you just generated (NOT your normal password)
-EMAIL_HOST_PASSWORD = '***************' 
+OPENWEATHER_API_KEY = os.environ.get('OPENWEATHER_API_KEY', '')
 
-DEFAULT_FROM_EMAIL = '****************'  # This can be the same as EMAIL_HOST_USER
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER or 'noreply@localhost')

@@ -339,7 +339,7 @@ source .venv/bin/activate
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install -r backend/requirements/base.txt
+python -m pip install -r Kultiva/requirements.txt
 ```
 
 ## 4. Configure environment variables
