@@ -26,7 +26,8 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-dev-only-chang
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []# Allow all hosts during development. Change this in production!
+# Comma-separated list via DJANGO_ALLOWED_HOSTS; defaults to allow-all for local development.
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '*').split(',') if h.strip()]
 
 
 # Application definition
@@ -129,6 +130,7 @@ MEDIA_ROOT=os.path.join(BASE_DIR,'media')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'Kultiva.User'
+LOGIN_URL = '/login'
 
 # --- EMAIL CONFIGURATION (Gmail SMTP) ---
 # Credentials come from environment variables (see .env.example).
